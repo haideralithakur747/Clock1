@@ -1,21 +1,33 @@
-import { useEffect ,useState } from "react";
-// import "./App.css";
-function Clock({ color }) {
-const [time ,setTime]= useState(0)
+import { useEffect, useState } from "react";
 
-useEffect(()=>{
-    setInterval(()=>{
-        setTime(new Date().toLocaleTimeString())
-    }, 1000)
-})
+function getCurrentTime() {
+    return new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+    });
+}
 
-return (
-<div >
+function Clock() {
+    const [time, setTime] = useState(getCurrentTime);
 
-<h2 style={{color : color,border :"1px solid green",width:"135px",padding:"10px",textAlign:"center",justifyContent:"center",alignItems:"center",backgroundColor:"black"}}>
-     {time}</h2>
-</div>
-)
+    useEffect(() => {
+        const timer = window.setInterval(() => setTime(getCurrentTime()), 1000);
+        return () => window.clearInterval(timer);
+    }, []);
+
+    const [hours, minutes, seconds] = time.split(":");
+
+    return (
+        <div className="digital-display" role="timer" aria-live="polite">
+            <span>{hours}</span>
+            <span className="time-separator" aria-hidden="true">:</span>
+            <span>{minutes}</span>
+            <span className="time-separator" aria-hidden="true">:</span>
+            <span>{seconds}</span>
+        </div>
+    );
 }
 
 export default Clock;

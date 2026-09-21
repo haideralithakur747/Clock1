@@ -1,18 +1,24 @@
-div {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 50vh;
-  text-align: center;
-  flex-direction: column;
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap");
 
-  
-  gap: 10px;
- 
+:root {
+  font-family: "Manrope", sans-serif;
+  color: #f5f1e8;
+  background: #f5f3ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
-body{
- background-image: url(5.jpg);
-   background-size: cover;
-  /* background-position: center; */
-  background-repeat: no-repeat;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+select {
+  font: inherit;
 }
